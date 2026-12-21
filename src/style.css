@@ -465,7 +465,6 @@ input:focus {
   flex-direction: row;
   align-items: stretch;
   overflow: hidden;
-  padding-top: 60px;
 }
 
 .scoreboard .score {
@@ -490,10 +489,7 @@ input:focus {
 }
 
 .page-header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  flex-shrink: 0;
   z-index: var(--z-header);
   display: flex;
   align-items: center;
