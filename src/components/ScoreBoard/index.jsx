@@ -256,6 +256,19 @@ const ScoreBoard = ({ room, entry, onLeave, onShowGuide }) => {
         />
       )}
 
+      {isOnline && !room.connected && (
+        <div className="connection-banner connection-banner--error">
+          <Icon name="warning" size={14} />
+          網路已斷線，重新連線中…
+        </div>
+      )}
+      {isOnline && room.connected && !room.peerConnected && (
+        <div className="connection-banner connection-banner--warning">
+          <Icon name="warning" size={14} />
+          對方裝置已離線，畫面可能未同步
+        </div>
+      )}
+
       <header className="page-header">
         <div className="room-badge-left">
           {isOnline && (
@@ -295,19 +308,6 @@ const ScoreBoard = ({ room, entry, onLeave, onShowGuide }) => {
           </button>
         </div>
       </header>
-
-      {isOnline && !room.connected && (
-        <div className="connection-banner connection-banner--error">
-          <Icon name="warning" size={14} />
-          網路已斷線，重新連線中…
-        </div>
-      )}
-      {isOnline && room.connected && !room.peerConnected && (
-        <div className="connection-banner connection-banner--warning">
-          <Icon name="warning" size={14} />
-          對方裝置已離線，畫面可能未同步
-        </div>
-      )}
 
       <div className={`scores-wrap${canScore ? ` ctrl-scores${dragOffset ? ' is-dragging' : ''}` : ''}`}>
         {orderedTeams.map(team => {

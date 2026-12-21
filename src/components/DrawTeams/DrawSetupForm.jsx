@@ -118,20 +118,23 @@ const DrawSetupForm = ({ draw, onCancel }) => {
 
       {draw.addingGroup && (
         <div className="draw-add-group-form">
-          <div className="settings-row">
-            <label className="draw-gender-label">♂</label>
-            <div className="draw-stepper">
-              <button className="btn draw-stepper-btn" onClick={() => draw.setNewMale(m => Math.max(0, m - 1))}>−</button>
-              <span className="draw-stepper-value">{draw.newMale}</span>
-              <button className="btn draw-stepper-btn" disabled={newGroupAtCap} onClick={() => draw.setNewMale(m => Math.min(MAX_GROUP_SIZE - draw.newFemale, m + 1))}>+</button>
+          <div className="draw-gender-row">
+            <div className="settings-row draw-total-row">
+              <label className="draw-gender-label">♂</label>
+              <div className="draw-stepper">
+                <button className="btn draw-stepper-btn" onClick={() => draw.setNewMale(m => Math.max(0, m - 1))}>−</button>
+                <span className="draw-stepper-value">{draw.newMale}</span>
+                <button className="btn draw-stepper-btn" disabled={newGroupAtCap} onClick={() => draw.setNewMale(m => Math.min(MAX_GROUP_SIZE - draw.newFemale, m + 1))}>+</button>
+              </div>
             </div>
-          </div>
-          <div className="settings-row">
-            <label className="draw-gender-label">♀</label>
-            <div className="draw-stepper">
-              <button className="btn draw-stepper-btn" onClick={() => draw.setNewFemale(f => Math.max(0, f - 1))}>−</button>
-              <span className="draw-stepper-value">{draw.newFemale}</span>
-              <button className="btn draw-stepper-btn" disabled={newGroupAtCap} onClick={() => draw.setNewFemale(f => Math.min(MAX_GROUP_SIZE - draw.newMale, f + 1))}>+</button>
+            <span className="draw-gender-divider">/</span>
+            <div className="settings-row draw-total-row">
+              <label className="draw-gender-label">♀</label>
+              <div className="draw-stepper">
+                <button className="btn draw-stepper-btn" onClick={() => draw.setNewFemale(f => Math.max(0, f - 1))}>−</button>
+                <span className="draw-stepper-value">{draw.newFemale}</span>
+                <button className="btn draw-stepper-btn" disabled={newGroupAtCap} onClick={() => draw.setNewFemale(f => Math.min(MAX_GROUP_SIZE - draw.newMale, f + 1))}>+</button>
+              </div>
             </div>
           </div>
           {!draw.newGroupValid && <p className="draw-error">組合人數需在 {MIN_GROUP_SIZE}~{MAX_GROUP_SIZE} 人之間，目前 {draw.newGroupTotal} 人</p>}
