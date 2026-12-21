@@ -847,7 +847,7 @@ input:focus {
   flex-direction: row;
   align-items: stretch;
   gap: 8px;
-  padding: 60px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+  padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
   overflow: hidden;
 }
 
@@ -1296,7 +1296,7 @@ input:focus {
 .draw-stepper {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 5px;
 }
 
 .draw-stepper-btn {
@@ -1720,7 +1720,7 @@ input:focus {
 
   .ctrl-scores {
     flex-direction: column;
-    padding: 60px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
   }
 
   .ctrl-team-wrap {
