@@ -249,7 +249,7 @@ input:focus {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding-top: 15vh;
+  padding-top: 12vh;
   gap: 32px;
   background: var(--bg-gradient);
 }
@@ -2200,7 +2200,7 @@ body.theme-christmas {
 .festive-mascot {
   position: absolute;
   right: 12px;
-  bottom: max(12px, env(safe-area-inset-bottom));
+  bottom: env(safe-area-inset-bottom);
   width: 120px;
   height: 160px;
   z-index: 5;
