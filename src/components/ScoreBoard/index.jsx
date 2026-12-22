@@ -8,6 +8,8 @@ import RoomCodeModal from './RoomCodeModal'
 import SettingsOverlay from './SettingsOverlay'
 import DrawTeamsModal from '../DrawTeams/DrawTeamsModal'
 import ControlPanel from './ControlPanel'
+import Fireworks from '../Fireworks'
+import { getActiveFestival } from '../../utils/festival'
 
 const INITIAL_OFFLINE_SCORE = () => {
   const saved = sessionStorage.getItem('nowScore')
@@ -55,6 +57,15 @@ const ScoreBoard = ({ room, entry, onLeave, onShowGuide }) => {
   const records = isOnline ? (room.roomData.records || []) : offlineRecords
   const roomCode = isOnline ? room.roomCode : null
   const matchEnded = isMatchEnd(score.host, score.guest) || isMatchEnd(score.guest, score.host)
+
+  const [fireworksKey, setFireworksKey] = useState(null)
+  const prevMatchEndedRef = useRef(matchEnded)
+  useEffect(() => {
+    if (!prevMatchEndedRef.current && matchEnded && getActiveFestival() === 'christmas') {
+      setFireworksKey(Date.now())
+    }
+    prevMatchEndedRef.current = matchEnded
+  }, [matchEnded])
 
   const handleSetPointSoundChange = (val) => {
     setSetPointSound(val)
@@ -391,6 +402,7 @@ const ScoreBoard = ({ room, entry, onLeave, onShowGuide }) => {
       )}
 
       <Toast visible={toast} message="✓ 隊伍設定已儲存" />
+      {fireworksKey && <Fireworks key={fireworksKey} onDone={() => setFireworksKey(null)} />}
     </div>
   )
 }

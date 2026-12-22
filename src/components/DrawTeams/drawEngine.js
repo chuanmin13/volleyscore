@@ -1,3 +1,5 @@
+import { getActiveFestival } from '../../utils/festival'
+
 export const TEAM_KEYS = ['A', 'B', 'C']
 export const TEAM_COLORS = { A: '#cd2424', B: '#244ecd', C: '#1f8f1f' }
 export const MIN_GROUP_SIZE = 2
@@ -14,9 +16,16 @@ export const BACK_EMOJIS = [
   '👱🏿‍♂️', '🎅🏻', '🐝', '🫎', '🦉', '🦄', '🍄', '🥕', '🥦', '🫐',
   '🥐', '🥃', '🍻', '🌊', '🏔️', '☁️', '🌚', '🪁', '🦑', '☃️',
   '✈️', '🚀', '🥃', '☀️', '🌶️', '🦴', '🥯', '🐰', '🍙', '🍤',
-  '🪩', '🐳', '🐬', '🍋', '👍', '👎', '👠', '🤖', '😎', '🎃',
+  '🪩', '🐳', '🐬', '🍋', '👍', '✌️', '👠', '🤖', '😎', '🎃',
   '🌸', '🛼', '🏆', '🎨', '🏖️', '🏕️', '💵', '🗿', '🗽', '🗼', 
   '🎠', '🛵', '🚘', '🎪'
+]
+
+export const BACK_EMOJIS_CHRISTMAS = [
+  '🎄', '🎅🏻', '🤶', '⛄', '🎁', '🔔', '❄️', '🧦', '🕯️', '⭐',
+  '🦌', '🍪', '🥛', '🧣', '🛷', '🐧', '🪵', '🍬', '🧊', '🌟',
+  '🧑‍🎄', '🧑🏿‍🎄', '🧚', '🧶', '☃️', '🥨', '🍷', '🍾', '⛸️', '🎆',
+  '🫎'
 ]
 
 export const shuffle = (arr) => {
@@ -55,9 +64,10 @@ export const declusteredShuffle = (items, keyFn) => {
 
 export const withBackEmoji = (arr) => {
   if (arr.length === 0) return arr
-  const emojiPool = arr.length <= BACK_EMOJIS.length
-    ? shuffle(BACK_EMOJIS).slice(0, arr.length)
-    : shuffle(Array.from({ length: arr.length }, (_, i) => BACK_EMOJIS[i % BACK_EMOJIS.length]))
+  const pool = getActiveFestival() === 'christmas' ? BACK_EMOJIS_CHRISTMAS : BACK_EMOJIS
+  const emojiPool = arr.length <= pool.length
+    ? shuffle(pool).slice(0, arr.length)
+    : shuffle(Array.from({ length: arr.length }, (_, i) => pool[i % pool.length]))
   return arr.map((l, i) => ({ ...l, backEmoji: emojiPool[i] }))
 }
 
