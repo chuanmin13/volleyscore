@@ -205,8 +205,14 @@ input:focus {
   z-index: var(--z-loading);
 }
 
-.loading-ball {
+.loading-ball-wrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
   animation: volleyball-bounce 0.5s ease-in-out infinite alternate;
+}
+
+.loading-ball {
   filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.5));
 }
 
@@ -215,18 +221,35 @@ input:focus {
   to   { transform: translateY(14px); }
 }
 
+/* 節慶期間排球上長一對鹿角，顏色跟排球同一色，大一點才顯眼 */
+.loading-antlers {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 96px;
+  height: 64px;
+  margin-bottom: -14px;
+  transform: translateX(-50%);
+  color: #f9c784;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.4));
+}
+
 /* =========================================
    Landing
    ========================================= */
 .landing {
   position: relative;
+  /* z-index:0 讓 .landing 自己形成一個 stacking context，
+     這樣子層用 z-index:-1 的節慶背景裝飾才會被包在這一層裡（蓋在背景上、按鈕下面），
+     而不是跑去跟整頁其他層級比較、結果被蓋住看不見 */
+  z-index: 0;
   height: 100vh;
   height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding-top: 15vh;
+  padding-top: 12vh;
   gap: 32px;
   background: var(--bg-gradient);
 }
@@ -299,6 +322,7 @@ input:focus {
 
 /* Primary — 暖黃底 + 深藍字 */
 .landing-btn--display {
+  position: relative;
   background: var(--accent);
   color: var(--accent-fg);
 }
@@ -2097,4 +2121,501 @@ input:focus {
     body {
         max-width: 100%;
     }
+}
+
+/* ========================================================================
+   節慶主題：聖誕 + 跨年（docs/festive-theme-plan.md）
+   只掛在 body.theme-christmas scope 下，節慶期間結束後 class 不會被加上，
+   不影響其他時間的樣式
+   ======================================================================== */
+
+body.theme-christmas {
+  --bg:          #214D3A;
+  --bg-dark:     #262626;
+  --bg-surface:  rgba(38, 38, 38, 0.8);
+  --bg-gradient: linear-gradient(to bottom, #214D3A 0%, #1a3a2d 55%, #262626 100%);
+  --text:        #FFF5E6;
+  --text-muted:  rgba(255, 245, 230, 0.55);
+  --accent:      #C59A48;
+  --accent-fg:   #262626;
+  --energy:      #A52A3A;
+  --energy-fg:   #FFF5E6;
+  --warm:        #C59A48;
+  --border:      rgba(255, 245, 230, 0.2);
+  --border-mid:  rgba(255, 245, 230, 0.4);
+}
+
+/* 計分卡片積雪：卡片背景是球隊自訂色，用 ::before 疊一層圓潤隨機的雪堆剪影，貼在底部 */
+.theme-christmas .score-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-christmas .score-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 36px;
+  background:
+    radial-gradient(ellipse 43% 34px at 0% 100%, #ffffff 70%, transparent 70%),
+    radial-gradient(ellipse 21% 28px at 40% 100%, #ffffff 70%, transparent 70%),
+    radial-gradient(ellipse 11% 24px at 60% 100%, #ffffff 70%, transparent 70%),
+    radial-gradient(ellipse 27% 40px at 85% 100%, #ffffff 70%, transparent 70%);
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 計分模式下卡片下面還接了 +/- 工具列，卡片跟工具列中間完全無縫銜接成一個完整卡片，
+   雪堆如果還貼在卡片下緣，會卡在這個內部接縫上、看起來很突兀——改貼到工具列下緣
+   （這一整塊真正的最底部），份量也縮小一點，避免蓋到「+」「−」文字 */
+.theme-christmas .ctrl-team-wrap .score-card::before {
+  content: none;
+}
+
+.theme-christmas .ctrl-team-wrap .card-toolbar {
+  position: relative;
+}
+
+.theme-christmas .ctrl-team-wrap .card-toolbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 22px;
+  background:
+    radial-gradient(ellipse 200px 24px at 0% 100%, #ffffff 70%, transparent 70%),
+    radial-gradient(ellipse 150px 20px at 40% 100%, #ffffff 70%, transparent 70%),
+    radial-gradient(ellipse 80px 20px at 62% 100%, #ffffff 70%, transparent 70%),
+    radial-gradient(ellipse 155px 20px at 85% 100%, #ffffff 70%, transparent 70%);
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Landing 角落聖誕樹吉祥物：點整棵樹（含薑餅人）都會觸發星星動畫 */
+.festive-mascot {
+  position: absolute;
+  right: 12px;
+  bottom: env(safe-area-inset-bottom);
+  width: 120px;
+  height: 160px;
+  z-index: 5;
+  cursor: pointer;
+}
+
+.festive-tree {
+  display: block;
+}
+
+.festive-light {
+  animation: festive-light-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes festive-light-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* 薑餅人站在樹旁，點樹時跑開再跑回來；高度刻意只做到樹的 1/3 左右，樹才是主角 */
+.festive-gingerbread {
+  position: absolute;
+  left: -20px;
+  bottom: 2px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.festive-gingerbread--run {
+  animation: festive-gingerbread-run 2.2s ease-in-out;
+}
+
+@keyframes festive-gingerbread-run {
+  0%   { transform: translateX(0) translateY(0) rotate(0deg); }
+  10%  { transform: translateX(-14px) translateY(-5px) rotate(-10deg); }
+  25%  { transform: translateX(-70px) translateY(0) rotate(8deg); }
+  40%  { transform: translateX(-125px) translateY(-5px) rotate(-10deg); }
+  50%  { transform: translateX(-145px) translateY(0) rotate(0deg); }
+  60%  { transform: translateX(-125px) translateY(-5px) rotate(10deg); }
+  75%  { transform: translateX(-70px) translateY(0) rotate(-8deg); }
+  90%  { transform: translateX(-14px) translateY(-5px) rotate(10deg); }
+  100% { transform: translateX(0) translateY(0) rotate(0deg); }
+}
+
+/* 薑餅人造型本體，直接參考 codepen（johnnyfekete/pen/ZEpGerj，pug+scss）。
+   .festive-gingerbread-scale 只負責縮放成樹旁需要的大小，原始比例/位置數值不動。 */
+.festive-gingerbread-scale {
+  transform: scale(0.25);
+  transform-origin: bottom left;
+}
+
+.gingerbread-man {
+  --ginger-color: #c5753d;
+  --dark-ginger-color: #974919;
+  --white-color: #f0e5d9;
+  --green-color: #50af52;
+  --red-color: #b22922;
+  position: relative;
+}
+
+.gingerbread-man .head {
+  width: 5rem;
+  height: 5rem;
+  position: relative;
+}
+
+.gingerbread-man .head::after {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 5rem;
+  height: 5rem;
+  background-color: var(--ginger-color);
+  border-radius: 2.2rem;
+  transform: rotate(-15deg);
+}
+
+.gingerbread-man .eye {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background-color: var(--white-color);
+  box-shadow: -1px 1px 1px 0 rgba(0, 0, 0, 0.5);
+  position: absolute;
+  z-index: 2;
+}
+
+.gingerbread-man .eye.eye--left { left: 22%; top: 45%; }
+.gingerbread-man .eye.eye--right { right: 25%; top: 40%; }
+
+.gingerbread-man .eyebrow {
+  position: absolute;
+  z-index: 2;
+  height: 0.3rem;
+  border-radius: 0.3rem;
+  background-color: var(--green-color);
+  box-shadow: -1px 1px 1px 0 rgba(0, 0, 0, 0.5), inset -1px 1px 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.gingerbread-man .eyebrow.eyebrow--left { top: 1.6rem; left: 0.8rem; transform: rotate(-35deg); width: 0.9rem; height: 0.25rem; }
+.gingerbread-man .eyebrow.eyebrow--right { top: 1.35rem; right: 1.32rem; transform: rotate(10deg); width: 0.9rem; height: 0.3rem; }
+
+.gingerbread-man .mouth {
+  position: absolute;
+  z-index: 2;
+  width: 3rem;
+  height: 3rem;
+  top: 1.7rem;
+  left: 1rem;
+  transform-origin: center center;
+  transform: rotate(-150deg);
+}
+
+.gingerbread-man .mouth div { box-sizing: border-box; position: absolute; }
+
+.gingerbread-man .mouth__lower-lip { width: 1.5rem; height: 1.5rem; overflow: hidden; }
+.gingerbread-man .mouth__lower-lip::after { content: ''; display: block; width: 3rem; height: 3rem; border: 3px solid var(--red-color); border-radius: 50%; }
+
+.gingerbread-man .mouth__left-lip { width: 0.75rem; height: 1.5rem; overflow: hidden; left: 1.5rem; top: 0rem; }
+.gingerbread-man .mouth__left-lip::after { content: ''; display: block; width: 0.75rem; height: 0.75rem; margin-left: -0.5rem; border: 3px solid var(--red-color); border-radius: 50%; }
+
+.gingerbread-man .mouth__right-lip { width: 1rem; height: 0.5rem; overflow: hidden; left: 0rem; top: 1.5rem; }
+.gingerbread-man .mouth__right-lip::after { content: ''; display: block; width: 0.5rem; height: 0.5rem; margin-top: -0.4rem; border: 3px solid var(--red-color); border-radius: 50%; }
+
+.gingerbread-man .mouth__upper-lip { width: 0.8rem; height: 0.7rem; overflow: hidden; left: 0.7rem; top: 0.8rem; }
+.gingerbread-man .mouth__upper-lip::after { content: ''; display: block; width: 1.8rem; height: 1.0rem; margin-top: 0.1rem; border: 3px solid var(--red-color); border-radius: 50%; }
+
+.gingerbread-man .body { position: relative; width: 5rem; height: 8rem; }
+
+.gingerbread-man .arm {
+  width: 5rem;
+  height: 2.2rem;
+  background: linear-gradient(to right, var(--dark-ginger-color) 0%, var(--ginger-color) 50%);
+  border-radius: 1rem;
+  position: absolute;
+}
+
+.gingerbread-man .arm::after {
+  content: '\00a0\00a0\00a0\00a0\00a0';
+  width: 2.2rem;
+  height: 1rem;
+  overflow: hidden;
+  display: block;
+  font-size: 2rem;
+  line-height: 0;
+  text-decoration: underline white wavy;
+  transform: rotate(90deg) translateX(0.6rem) translateY(-0.5rem);
+  transform-origin: center center;
+}
+
+.gingerbread-man .arm.arm--left { transform: rotate(-35deg) translateX(-1.5rem) translateY(-0.8rem); }
+.gingerbread-man .arm.arm--right { transform: rotate(-145deg) translateX(-1.5rem) translateY(1rem); }
+
+.gingerbread-man .leg {
+  width: 2.2rem;
+  height: 8rem;
+  background: linear-gradient(to top, var(--dark-ginger-color) 0%, var(--ginger-color) 40%);
+  border-radius: 1rem;
+  position: absolute;
+}
+
+.gingerbread-man .leg::after {
+  content: '\00a0\00a0\00a0\00a0\00a0';
+  width: 2.2rem;
+  height: 1rem;
+  overflow: hidden;
+  display: block;
+  font-size: 2rem;
+  line-height: 0;
+  text-decoration: underline white wavy;
+  position: absolute;
+  bottom: 1.2rem;
+}
+
+.gingerbread-man .leg.leg--left { transform: rotate(10deg) translateX(0.5rem) translateY(0rem); }
+.gingerbread-man .leg.leg--right { transform: rotate(-10deg) translateX(2.4rem) translateY(0.4rem); }
+
+.gingerbread-man .belt::after {
+  content: '\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0';
+  width: 4.1rem;
+  height: 2rem;
+  overflow: hidden;
+  display: block;
+  font-size: 1.8rem;
+  line-height: 0;
+  text-decoration: underline white wavy;
+  position: absolute;
+  top: 3.3rem;
+  left: 0.5rem;
+  z-index: 3;
+  transform: rotate(4deg);
+}
+
+.gingerbread-man .button {
+  position: absolute;
+  width: 1.2rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background-color: var(--white-color);
+}
+
+.gingerbread-man .button::after {
+  content: '';
+  display: block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--green-color);
+  box-shadow: -1px 1px 1px 0 rgba(0, 0, 0, 0.3), inset -3px 3px 5px 0 rgba(255, 255, 255, 0.2);
+  margin-left: 0.15rem;
+}
+
+.gingerbread-man .button.button--top { left: 2rem; top: 0.3rem; }
+.gingerbread-man .button.button--bottom { left: 2.1rem; top: 2.1rem; transform: rotate(145deg); }
+
+.festive-star {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 24px;
+  font-size: 20px;
+  line-height: 1;
+  color: #C59A48;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.festive-star--spin {
+  animation: festive-star-spin 3s linear;
+}
+
+@keyframes festive-star-spin {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to   { transform: translateX(-50%) rotate(1080deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-light { animation: none; }
+  .festive-gingerbread--run { animation: none; }
+  .festive-star--spin { animation: none; }
+}
+
+/* 當局結束煙火：只有圓點，顏色明亮、大小不一、速度放慢 */
+.fireworks-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+}
+
+.firework-burst {
+  position: absolute;
+}
+
+.festive-particle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.festive-particle--dot {
+  animation-name: festive-burst-dot;
+  animation-duration: 1.8s;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes festive-burst-dot {
+  0%   { transform: translate(0, 0); opacity: 1; }
+  100% { transform: translate(calc(var(--px) * 1.6), calc(var(--py) * 1.6 + 36px)); opacity: 0; }
+}
+
+.firework-flash {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: festive-flash 0.6s ease-out forwards;
+}
+
+@keyframes festive-flash {
+  0%   { transform: scale(0); opacity: 1; }
+  100% { transform: scale(6); opacity: 0; }
+}
+
+/* 聖誕帽：直接參考 codepen（cvillafraz/pen/JwKQZp）的 ball/circle/body/base 四層疊色。
+   .santa-hat-circle 原始做法是用背景色「挖洞」，但這招需要精準對到掛載位置的底色，遇到卡片
+   邊框、圓角這類細節就會露出色塊接縫，改成半透明陰影做出同樣的凹陷層次感，不管背景是什麼都不會穿幫。
+   原始版型的 .santa-hat 容器（200×144px）比實際畫出來的帽子形狀大一圈（右側、上緣都多出
+   一截空白），直接拿容器去定位／縮放會讓帽子視覺上偏移、量起來「卡在裡面」或「從邊緣凸出」。
+   改成 .santa-hat-slot 用帽子實際可視範圍的大小（154×128px）當作定位用的盒子，.santa-hat
+   本體往內縮負偏移對齊，.santa-hat-slot 本身的 top/right/scale 就能準確對應到帽子真正畫出來
+   的範圍，而不是容器的空白邊界。 */
+.santa-hat-slot {
+  position: absolute;
+  width: 154px;
+  height: 128px;
+  pointer-events: none;
+}
+
+.santa-hat {
+  position: absolute;
+  left: -16px;
+  top: -16px;
+  width: 12.5rem;
+}
+
+.santa-hat-base {
+  position: relative;
+  left: 1rem;
+  width: 8.8rem;
+  height: 1.4rem;
+  background: #f6f6f6;
+  border-radius: 2rem;
+  z-index: -1;
+}
+
+.santa-hat-body {
+  position: relative;
+  left: 1.75rem;
+  width: 7.43rem;
+  height: 5.6rem;
+  background-color: #ee2b47;
+  border-radius: 300% 0% 0%;
+  z-index: -3;
+}
+
+.santa-hat-ball {
+  position: relative;
+  left: 69%;
+  top: 1rem;
+  width: 2rem;
+  height: 2rem;
+  background: #f6f6f6;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.santa-hat-circle {
+  position: absolute;
+  left: 65%;
+  top: 25%;
+  width: 3rem;
+  height: 5.6rem;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.15) 55%, transparent 75%);
+  border-radius: 50%;
+  z-index: -2;
+}
+
+/* 抽籤 Modal 右上角聖誕帽：長在邊框「上方」，右邊貼齊卡片右緣、不凸出去 */
+.draw-santa-hat {
+  top: -26px;
+  right: 4px;
+  transform: scale(0.32);
+  transform-origin: top right;
+  z-index: 1;
+}
+
+/* Landing「建立房間」按鈕右上角聖誕帽：同樣長在邊框上方、貼齊按鈕右緣 */
+.landing-create-hat {
+  top: -18px;
+  right: 4px;
+  transform: scale(0.21);
+  transform-origin: top right;
+  z-index: 2;
+}
+
+/* 抽籤 Modal 背景裝飾：星星/亮點散落，讓暗色卡片多一點節慶感 */
+.theme-christmas .draw-inner {
+  box-shadow: inset 0 0 50px rgba(197, 154, 72, 0.1);
+}
+
+.draw-inner-content {
+  position: relative;
+  z-index: 1;
+}
+
+.draw-festive-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+/* Landing 背景裝飾：跟抽籤 modal 共用同一套星星/亮點/方塊，範圍放大鋪滿整頁、
+   z-index:-1 蓋在背景漸層上面、但在所有按鈕/文字下面 */
+.landing-festive-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.festive-decor-item {
+  position: absolute;
+  background: #FFF5E6;
+}
+
+.festive-decor-item--dot {
+  border-radius: 50%;
+}
+
+.festive-decor-item--sparkle {
+  border-radius: 1px;
+}
+
+.festive-decor-item--star {
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
 }

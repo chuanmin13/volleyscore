@@ -3,6 +3,13 @@ import LoadingOverlay from './LoadingOverlay'
 import Icon from './Icon'
 import JoinForm from './JoinForm'
 import Toast from './Toast'
+import FestiveMascot from './FestiveMascot'
+import SantaHat from './SantaHat'
+import FestiveDecor from './FestiveDecor'
+import { LANDING_DECOR_ITEMS } from './festiveDecorItems'
+import { getActiveFestival } from '../utils/festival'
+
+const isChristmas = getActiveFestival() === 'christmas'
 
 const PwaBanner = ({ onShowChange }) => {
   const [show, setShow] = useState(() => {
@@ -60,6 +67,7 @@ const Landing = ({ onCreateRoom, onJoinRoom, onOffline, onOpenDraw, joinError, o
   const [creating, setCreating] = useState(false)
   const [joining, setJoining] = useState(false)
   const [bannerVisible, setBannerVisible] = useState(() => {
+    if (isChristmas) return false
     if (window.matchMedia('(display-mode: standalone)').matches) return false
     return !sessionStorage.getItem('pwa-banner-dismissed')
   })
@@ -96,8 +104,10 @@ const Landing = ({ onCreateRoom, onJoinRoom, onOffline, onOpenDraw, joinError, o
           joinError={joinError}
           disabled={joining}
         />
-        <PwaBanner onShowChange={setBannerVisible} />
+        {!isChristmas && <PwaBanner onShowChange={setBannerVisible} />}
         <button onClick={onShowGuide} className="btn help-btn landing-help" aria-label="使用說明">?</button>
+        {isChristmas && <FestiveDecor items={LANDING_DECOR_ITEMS} className="landing-festive-decor" />}
+        {isChristmas && <FestiveMascot />}
       </div>
     )
   }
@@ -115,6 +125,7 @@ const Landing = ({ onCreateRoom, onJoinRoom, onOffline, onOpenDraw, joinError, o
               onClick={handleCreate}
               disabled={creating}
             >
+              {isChristmas && <SantaHat className="landing-create-hat" />}
               {creating ? '建立中…' : '建立房間'}
             </button>
             <button
@@ -148,17 +159,17 @@ const Landing = ({ onCreateRoom, onJoinRoom, onOffline, onOpenDraw, joinError, o
 
       {createError && <p className="join-error">{createError}</p>}
 
-      <PwaBanner onShowChange={setBannerVisible} />
+      {!isChristmas && <PwaBanner onShowChange={setBannerVisible} />}
       <span
         className="landing-credit"
         style={bannerVisible ? { bottom: 'calc(56px + max(8px, env(safe-area-inset-bottom)))' } : undefined}
       >
         © CM
-        <span className="landing-credit-sep"> · </span>
-        <button onClick={onShowGuide} className="btn landing-credit-link landing-credit-btn">使用說明</button>
       </span>
       <button onClick={onShowGuide} className="btn help-btn landing-help" aria-label="使用說明">?</button>
       <Toast visible={roomGoneToast} message="房間已結束，請重新建立或加入房間" />
+      {isChristmas && <FestiveDecor items={LANDING_DECOR_ITEMS} className="landing-festive-decor" />}
+      {isChristmas && <FestiveMascot />}
     </div>
   )
 }
